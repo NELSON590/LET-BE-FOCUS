@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f1115" />
+    <title>Éditeur d'images interactif</title>
+    <meta name="description" content="Un éditeur d'images interactif : importez une photo, appliquez des filtres, recadrez, faites pivoter et téléchargez." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <h1>Éditeur d'images</h1>
+        </div>
+        <div class="header-actions">
+            <button id="resetBtn" class="btn btn-ghost" type="button" disabled>Réinitialiser</button>
+            <button id="downloadBtn" class="btn btn-primary" type="button" disabled>Télécharger</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Zone du canvas -->
+        <section class="stage" aria-label="Zone d'édition">
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-inner">
+                    <div class="drop-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                    </div>
+                    <p class="drop-title">Glissez une photo ici</p>
+                    <p class="drop-sub">ou</p>
+                    <label class="btn btn-primary" for="fileInput">Choisir une image</label>
+                    <input id="fileInput" type="file" accept="image/*" hidden />
+                    <p class="drop-hint">PNG, JPG, WEBP — jusqu'à 20&nbsp;Mo</p>
+                </div>
+            </div>
+            <div id="canvasWrap" class="canvas-wrap" hidden>
+                <canvas id="canvas" role="img" aria-label="Aperçu de l'image en cours d'édition"></canvas>
+            </div>
+        </section>
+
+        <!-- Panneau de contrôles -->
+        <aside class="panel" aria-label="Réglages">
+            <div class="panel-section">
+                <h2 class="panel-title">Filtres rapides</h2>
+                <div class="preset-grid" id="presetGrid">
+                    <button class="preset" data-preset="original" type="button">Original</button>
+                    <button class="preset" data-preset="vivid" type="button">Éclatant</button>
+                    <button class="preset" data-preset="bw" type="button">N&amp;B</button>
+                    <button class="preset" data-preset="sepia" type="button">Sépia</button>
+                    <button class="preset" data-preset="cool" type="button">Froid</button>
+                    <button class="preset" data-preset="warm" type="button">Chaud</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2 class="panel-title">Ajustements</h2>
+
+                <div class="control">
+                    <label for="brightness">Luminosité <span class="val" id="brightnessVal">100%</span></label>
+                    <input id="brightness" type="range" min="0" max="200" value="100" />
+                </div>
+                <div class="control">
+                    <label for="contrast">Contraste <span class="val" id="contrastVal">100%</span></label>
+                    <input id="contrast" type="range" min="0" max="200" value="100" />
+                </div>
+                <div class="control">
+                    <label for="saturation">Saturation <span class="val" id="saturationVal">100%</span></label>
+                    <input id="saturation" type="range" min="0" max="200" value="100" />
+                </div>
+                <div class="control">
+                    <label for="grayscale">Niveaux de gris <span class="val" id="grayscaleVal">0%</span></label>
+                    <input id="grayscale" type="range" min="0" max="100" value="0" />
+                </div>
+                <div class="control">
+                    <label for="sepia">Sépia <span class="val" id="sepiaVal">0%</span></label>
+                    <input id="sepia" type="range" min="0" max="100" value="0" />
+                </div>
+                <div class="control">
+                    <label for="hue">Teinte <span class="val" id="hueVal">0°</span></label>
+                    <input id="hue" type="range" min="0" max="360" value="0" />
+                </div>
+                <div class="control">
+                    <label for="blur">Flou <span class="val" id="blurVal">0px</span></label>
+                    <input id="blur" type="range" min="0" max="20" value="0" />
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2 class="panel-title">Transformer</h2>
+                <div class="btn-row">
+                    <button id="rotateLeft" class="btn btn-soft" type="button" disabled>↺ Gauche</button>
+                    <button id="rotateRight" class="btn btn-soft" type="button" disabled>↻ Droite</button>
+                </div>
+                <div class="btn-row">
+                    <button id="flipH" class="btn btn-soft" type="button" disabled>⇆ Miroir H</button>
+                    <button id="flipV" class="btn btn-soft" type="button" disabled>⇅ Miroir V</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <button id="newImageBtn" class="btn btn-ghost full" type="button" disabled>Importer une autre image</button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="editor.js"></script>
+</body>
+</html>
